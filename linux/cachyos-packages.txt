@@ -1,0 +1,22 @@
+# Core bootstrap & shell
+git
+just
+zsh
+curl
+github-cli
+
+# Terminal & fonts (matching dotfiles Ghostty / Kitty / p10k)
+ghostty
+ttf-go-nerd
+ttf-meslo-nerd
+ttf-nerd-fonts-symbols
+
+# Shared desktop apps (mirrors Windows/macOS setup)
+1password
+1password-cli
+google-chrome
+firefox
+discord
+steam
+obsidian
+vlc

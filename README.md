@@ -1,8 +1,8 @@
 # bootstrap
 
-Bare metal macOS to fully configured modular Nix-darwin + Home Manager dev machine in one command.
+One-command machine setup across **macOS**, **CachyOS Linux**, and **Windows 11**.
 
-## Usage
+## macOS (Nix-darwin + Home Manager)
 
 Recommended (preserves standard input for interactive prompts):
 ```sh
@@ -14,25 +14,30 @@ Alternatively (piped):
 curl -fsSL https://raw.githubusercontent.com/azheng8/bootstrap/main/bootstrap.sh | bash
 ```
 
-## What it does
+Installs Xcode CLT, Homebrew, 1Password, Chrome, Alfred, Ghostty, AeroSpace, `gh`, `just`, Determinate Nix, clones [azheng8/dotfiles](https://github.com/azheng8/dotfiles), and runs `nix-darwin` + `just secrets` + `just post-setup`.
 
-1. Installs Xcode Command Line Tools
-2. Installs Homebrew
-3. Installs 1Password, Chrome, Alfred, Ghostty, AeroSpace, `gh`, `just`, `git`
-4. Pauses for 1Password sign-in, CLI Biometrics & SSH Agent setup
-5. Runs `gh auth login --git-protocol https --web` (HTTPS git credentials via `gh`)
-6. Installs Determinate Nix
-7. Clones [dotfiles](https://github.com/azheng8/dotfiles) (`master`) via HTTPS
-8. Prompts you to select a profile (`macbook`, `macbook-personal`, `macmini`, `macmini-personal`)
-9. Backs up conflicting configs under `~` to prevent Home Manager conflicts
-10. Sets up Oh-My-Zsh & plugins
-11. Launches `nix-darwin` bootstrap to compile and activate your profile
-12. Restores GPG keys via 1Password CLI (`just secrets`) and runs `just post-setup` + `just doctor`
+---
 
-## After bootstrap
-
-Once the script completes, simply restart your shell:
+## CachyOS Linux (Determinate Nix + Home Manager)
 
 ```sh
-exec zsh
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/azheng8/bootstrap/main/bootstrap-cachyos.sh)"
+```
+
+Installs OS/GUI packages via `pacman`/`paru` (`1password`, `1password-cli`, `ghostty`, `google-chrome`, `firefox`, `steam`, `discord`, `obsidian`, `vlc`, Nerd Fonts), installs Determinate Nix, clones [azheng8/dotfiles](https://github.com/azheng8/dotfiles), and applies `homeConfigurations."cachyos"` via `just nix-bootstrap-cachyos`.
+
+---
+
+## Windows 11 (Dual-Boot PC — no Nix)
+
+From PowerShell:
+```powershell
+irm https://raw.githubusercontent.com/azheng8/bootstrap/main/windows/bootstrap.ps1 | iex
+```
+
+Installs core apps via `winget` (1Password, Chrome, Firefox, Steam, Discord, Git, Windows Terminal, Obsidian, VLC), applies Explorer/dark mode tweaks, and sets `RealTimeIsUniversal=1` (when run elevated) so the hardware clock stays synced with CachyOS.
+
+You can also import the package manifest directly from a cloned repo:
+```powershell
+winget import -i windows\winget.json --accept-package-agreements --accept-source-agreements
 ```
