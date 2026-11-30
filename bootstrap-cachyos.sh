@@ -61,6 +61,7 @@ REPO_PKGS=(
     curl
     github-cli
     ghostty
+    opencode
     ttf-go-nerd
     ttf-meslo-nerd
     ttf-nerd-fonts-symbols

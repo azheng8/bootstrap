@@ -5,8 +5,9 @@ zsh
 curl
 github-cli
 
-# Terminal & fonts (matching dotfiles Ghostty / Kitty / p10k)
+# Terminal, agent & fonts (matching dotfiles Ghostty / Kitty / OpenCode / p10k)
 ghostty
+opencode
 ttf-go-nerd
 ttf-meslo-nerd
 ttf-nerd-fonts-symbols
