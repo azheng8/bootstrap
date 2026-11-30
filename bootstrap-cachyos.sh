@@ -69,15 +69,31 @@ REPO_PKGS=(
     obsidian
     vlc
 )
-AUR_PKGS=(
-    1password
-    1password-cli
-    google-chrome
-)
 
 sudo pacman -Syu --needed --noconfirm "${REPO_PKGS[@]}"
 sudo pacman -S --needed --noconfirm steam || echo "[warn] steam install skipped (check that [multilib] is enabled in /etc/pacman.conf)"
-paru -S --needed --noconfirm "${AUR_PKGS[@]}" || echo "[warn] Some AUR packages failed; you can retry: paru -S ${AUR_PKGS[*]}"
+
+echo "[..] Installing 1Password & 1Password CLI from AUR..."
+paru -S --needed --noconfirm 1password 1password-cli
+
+echo "[..] Installing Google Chrome from AUR..."
+paru -S --needed --noconfirm google-chrome || echo "[warn] google-chrome install failed; you can retry: paru -S google-chrome"
+
+# --- 1Password setup (manual, before gh auth so logins/2FA are ready) ---
+echo ""
+echo "================================================"
+echo "  1Password setup required (manual)"
+echo "================================================"
+echo ""
+echo "  1. Sign in to your 1Password account(s)"
+echo "  2. Settings -> General -> enable 'Start 1Password at login'"
+echo "  3. Settings -> Developer -> enable 'Integrate with 1Password CLI'"
+echo "  4. Settings -> Developer -> enable 'Use the SSH agent'"
+echo ""
+if command -v 1password &>/dev/null; then
+    nohup 1password >/dev/null 2>&1 &
+fi
+prompt_read -p "  Press enter when done... " || true
 
 # --- Determinate Nix ---
 echo ""
@@ -153,17 +169,11 @@ if [[ "${SHELL:-}" != "$ZSH_PATH" ]]; then
     chsh -s "$ZSH_PATH" || echo "[warn] Could not change shell automatically; run: chsh -s $ZSH_PATH"
 fi
 
-# --- 1Password final manual step ---
+# --- 1Password final check ---
 echo ""
 echo "================================================"
 echo "  CachyOS Bootstrap Complete!"
 echo "================================================"
-echo ""
-echo "  Remaining manual step:"
-echo "    1. Open 1Password and sign in"
-echo "    2. Settings -> Developer -> enable 'Integrate with 1Password CLI'"
-echo "    3. Settings -> Developer -> enable 'Use the SSH agent'"
-echo "       (Your ~/.ssh/config already points to ~/.1password/agent.sock)"
 echo ""
 echo "  Tip: take a Btrfs/Snapper snapshot now so you never need to reinstall:"
 echo "    sudo snapper -c root create --description 'post-bootstrap baseline'"
